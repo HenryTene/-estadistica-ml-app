@@ -133,7 +133,7 @@ export function updateModuleProgress(
 }
 
 export function getLevelTitle(level: number): string {
-  if (level < 3) return 'Principiante';
+  if (level < 3) return 'Basico';
   if (level < 6) return 'Intermedio';
   if (level < 10) return 'Avanzado';
   return 'Experto';

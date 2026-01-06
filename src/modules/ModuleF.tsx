@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import PythonCodeBlock from '../components/PythonCodeBlock';
 import Card from '../components/Card';
 import ConceptBox from '../components/ConceptBox';
 import Challenge from '../components/Challenge';
@@ -136,7 +137,7 @@ export default function ModuleF({ progress, onProgressChange }: ModuleFProps) {
               de un experimento.
             </p>
             <p className="text-sm text-gray-700 mt-2">
-              Ejemplo: Al lanzar un dado, el espacio muestral es {1, 2, 3, 4, 5, 6}.
+              Ejemplo: Al lanzar un dado, el espacio muestral es {'{1, 2, 3, 4, 5, 6}'}.
             </p>
           </ConceptBox>
 
@@ -151,6 +152,48 @@ export default function ModuleF({ progress, onProgressChange }: ModuleFProps) {
               Ejemplo: P(cara) = 1/2 = 0.5 (una cara de dos resultados posibles)
             </p>
           </ConceptBox>
+
+          <PythonCodeBlock
+            title="Cálculos de Probabilidad en Python"
+            description="Simulación de eventos y cálculos probabilísticos"
+            code={`# Simulación de lanzamiento de moneda
+import random  # Importar librería para generar aleatoriedad
+
+def lanzar_moneda():  # Definir función para simular un lanzamiento
+    return random.choice(['cara', 'sello'])  # Elegir aleatoriamente entre dos opciones
+
+# Simular 1000 lanzamientos
+resultados = [lanzar_moneda() for _ in range(1000)]  # Ejecutar la función mil veces
+probabilidad_cara = resultados.count('cara') / len(resultados)  # Calcular frecuencia relativa
+print(f"Probabilidad observada de cara: {probabilidad_cara:.3f}")  # Mostrar resultado empírico
+
+# Probabilidad teórica
+probabilidad_teorica = 0.5  # Valor esperado ideal para una moneda justa
+print(f"Probabilidad teórica: {probabilidad_teorica}")  # Mostrar valor de referencia
+
+# Probabilidad conjunta (eventos independientes)
+prob_cara = 0.5  # Probabilidad de cara en un tiro
+prob_sello = 0.5  # Probabilidad de sello en un tiro
+prob_dos_caras = prob_cara * prob_cara  # Multiplicar probabilidades individuales
+print(f"P(cara y cara): {prob_dos_caras}")  # Resultado: 0.25 (1/4)
+
+# Probabilidad condicional
+# Ejemplo: P(lluvia | nublado)
+prob_nublado = 0.3  # Probabilidad general de que esté nublado
+prob_lluvia_y_nublado = 0.2  # Probabilidad de que ambos ocurran simultáneamente
+prob_lluvia_dado_nublado = prob_lluvia_y_nublado / prob_nublado  # Aplicar fórmula de Bayes simplificada
+print(f"P(lluvia | nublado): {prob_lluvia_dado_nublado:.3f}")  # Probabilidad ajustada a la condición
+
+# Usando NumPy para distribuciones
+import numpy as np  # Importar librería para manejo de datos numéricos masivos
+
+# Distribución binomial (n lanzamientos, probabilidad p)
+n_lanzamientos = 10  # Número de ensayos por experimento
+prob_exito = 0.5  # Probabilidad de éxito en cada ensayo
+exitos = np.random.binomial(n_lanzamientos, prob_exito, 1000)  # Simular 1000 experimentos binominales
+prob_5_caras = np.mean(exitos == 5)  # Calcular qué porcentaje de veces salieron exactamente 5 éxitos
+print(f"Probabilidad de 5 caras en 10 lanzamientos: {prob_5_caras:.3f}")  # Mostrar probabilidad estimada`}
+          />
         </div>
       </Card>
 

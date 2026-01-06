@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Card from '../components/Card';
 import ConceptBox from '../components/ConceptBox';
 import Challenge from '../components/Challenge';
+import PythonCodeBlock from '../components/PythonCodeBlock';
 import { UserProgress, updateModuleProgress, addPoints, unlockBadge } from '../utils/gamification';
 import { correlation, generateCorrelatedData, generateLinearData } from '../utils/statistics';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -163,6 +164,46 @@ export default function ModuleD({ progress, onProgressChange }: ModuleDProps) {
               </li>
             </ul>
           </ConceptBox>
+
+          <PythonCodeBlock
+            title="Cálculo de Correlación en Python"
+            description="Correlación de Pearson usando NumPy, SciPy y pandas"
+            code={`# Método 1: Usando NumPy
+import numpy as np  # Importar librería para cálculos de matrices y estadística
+
+x = np.array([1, 2, 3, 4, 5])  # Definir variable independiente (causa potencial)
+y = np.array([2, 4, 6, 8, 10])  # Definir variable dependiente (efecto potencial)
+correlacion = np.corrcoef(x, y)[0, 1]  # Obtener el coeficiente de Pearson de la matriz
+print(f"Correlación: {correlacion:.3f}")  # Imprimir la fuerza de la relación (de -1 a 1)
+
+# Método 2: Usando SciPy (más opciones)
+from scipy.stats import pearsonr  # Importar función específica para Pearson
+
+x = [1, 2, 3, 4, 5]  # Datos de entrada X
+y = [2, 4, 6, 8, 10]  # Datos de entrada Y
+correlacion, p_value = pearsonr(x, y)  # Calcular coeficiente y su significancia (p-value)
+print(f"Correlación: {correlacion:.3f}")  # Mostrar el valor de r
+print(f"P-value: {p_value:.4f}")  # Mostrar probabilidad de que r sea por puro azar
+
+# Método 3: Usando pandas (para DataFrames)
+import pandas as pd  # Importar herramienta para análisis de tablas
+
+df = pd.DataFrame({  # Crear un conjunto de datos estructurado
+    'horas_estudio': [1, 2, 3, 4, 5],  # Columna X
+    'calificaciones': [60, 70, 80, 90, 100]  # Columna Y
+})
+correlacion = df['horas_estudio'].corr(df['calificaciones'])  # Calcular r entre dos columnas
+print(f"Correlación: {correlacion:.3f}")  # Mostrar el grado de asociación lineal
+
+# Matriz de correlación para múltiples variables
+df = pd.DataFrame({  # Crear dataset con tres variables
+    'x1': [1, 2, 3, 4, 5],  # Primera variable
+    'x2': [2, 4, 6, 8, 10],  # Segunda variable (correlacionada con x1)
+    'x3': [5, 4, 3, 2, 1]  # Tercera variable (correlación negativa con x1)
+})
+matriz_correlacion = df.corr()  # Generar tabla cruzada con todas las correlaciones
+print(matriz_correlacion)  # Imprimir matriz completa de relaciones`}
+          />
         </div>
       </Card>
 

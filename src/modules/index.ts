@@ -10,7 +10,7 @@ import ModuleG from './ModuleG';
 export const modules: Module[] = [
   {
     id: 'module-a',
-    title: 'Fundamentos de Datos',
+    title: 'Fundamentos',
     description: 'Variables, observaciones y patrones',
     icon: '📋',
     component: ModuleA,
@@ -24,7 +24,7 @@ export const modules: Module[] = [
   },
   {
     id: 'module-c',
-    title: 'Varianza y Desviación Estándar',
+    title: 'Varianza & SD',
     description: 'Medir la dispersión',
     icon: '📈',
     component: ModuleC,
@@ -38,21 +38,21 @@ export const modules: Module[] = [
   },
   {
     id: 'module-e',
-    title: 'Regresión Lineal Simple',
+    title: 'Regresión',
     description: 'Predicción con líneas rectas',
     icon: '📉',
     component: ModuleE,
   },
   {
     id: 'module-f',
-    title: 'Probabilidad Básica',
+    title: 'Probabilidad',
     description: 'Incertidumbre y decisiones',
     icon: '🎲',
     component: ModuleF,
   },
   {
     id: 'module-g',
-    title: 'Caso Integrador',
+    title: 'Caso Práctico',
     description: 'Aplicación práctica completa',
     icon: '🎯',
     component: ModuleG,

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Card from '../components/Card';
 import ConceptBox from '../components/ConceptBox';
 import Challenge from '../components/Challenge';
+import PythonCodeBlock from '../components/PythonCodeBlock';
 import { UserProgress, updateModuleProgress, addPoints, unlockBadge } from '../utils/gamification';
 import { linearRegression, predict, meanSquaredError, generateLinearData } from '../utils/statistics';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Line, LineChart } from 'recharts';
@@ -138,6 +139,48 @@ export default function ModuleE({ progress, onProgressChange }: ModuleEProps) {
               </ul>
             </div>
           </ConceptBox>
+
+          <PythonCodeBlock
+            title="Regresión Lineal en Python"
+            description="Implementación usando scikit-learn y NumPy"
+            code={`# Método 1: Usando scikit-learn (recomendado para ML)
+from sklearn.linear_model import LinearRegression  # Importar el algoritmo de regresión
+import numpy as np  # Librería para manejo de arrays numéricos
+
+# Datos de ejemplo
+X = np.array([[1], [2], [3], [4], [5]])  # Variable independiente (debe ser 2D para sklearn)
+y = np.array([2, 4, 6, 8, 10])  # Variable dependiente (objetivo a predecir)
+
+# Crear y entrenar el modelo
+modelo = LinearRegression()  # Instanciar el objeto del modelo
+modelo.fit(X, y)  # Entrenar el modelo buscando la mejor recta (mínimos cuadrados)
+
+# Obtener parámetros
+pendiente = modelo.coef_[0]  # Coeficiente que multiplica a la X
+intercepto = modelo.intercept_  # Valor de Y cuando X es cero
+print(f"Ecuación: y = {intercepto:.2f} + {pendiente:.2f} * x")  # Mostrar la fórmula aprendida
+
+# Hacer predicciones
+predicciones = modelo.predict(X)  # Calcular valores estimados basados en la recta
+print(f"Predicciones: {predicciones}")  # Comparar con los valores originales
+
+# Método 2: Usando NumPy (mínimos cuadrados manual)
+X = np.array([1, 2, 3, 4, 5])  # Datos X simplificados
+y = np.array([2, 4, 6, 8, 10])  # Datos Y simplificados
+
+# Calcular pendiente y intercepto
+n = len(X)  # Número de observaciones
+pendiente = (n * np.sum(X * y) - np.sum(X) * np.sum(y)) / (n * np.sum(X**2) - np.sum(X)**2)  # Fórmula de b
+intercepto = np.mean(y) - pendiente * np.mean(X)  # Fórmula de a
+print(f"Pendiente: {pendiente:.2f}, Intercepto: {intercepto:.2f}")  # Mostrar resultados manuales
+
+# Método 3: Usando statsmodels (más estadísticas)
+import statsmodels.api as sm  # Librería para análisis estadístico profundo
+
+X = sm.add_constant(X)  # Agregar columna de unos para poder calcular el intercepto
+modelo = sm.OLS(y, X).fit()  # Ajustar modelo de Mínimos Cuadrados Ordinarios (OLS)
+print(modelo.summary())  # Mostrar tabla completa de métricas (R2, P-values, etc.)`}
+          />
         </div>
       </Card>
 

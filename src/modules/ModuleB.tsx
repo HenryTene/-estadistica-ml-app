@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Card from '../components/Card';
 import ConceptBox from '../components/ConceptBox';
 import Challenge from '../components/Challenge';
+import PythonCodeBlock from '../components/PythonCodeBlock';
 import { UserProgress, updateModuleProgress, addPoints, unlockBadge } from '../utils/gamification';
 import { mean, median } from '../utils/statistics';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
@@ -103,6 +104,29 @@ export default function ModuleB({ progress, onProgressChange }: ModuleBProps) {
           <p className="text-gray-700">
             En palabras: <strong>suma todos los valores y divide entre la cantidad de valores</strong>.
           </p>
+
+          <PythonCodeBlock
+            title="Cálculo de la Media en Python"
+            description="Implementación manual y usando NumPy"
+            code={`# Método 1: Cálculo manual
+datos = [10, 15, 20, 25, 30]  # Definir una lista de números
+media = sum(datos) / len(datos)  # Sumar todos los elementos y dividir por el total
+print(f"Media: {media}")  # Imprimir el resultado del cálculo manual
+
+# Método 2: Usando NumPy (recomendado)
+import numpy as np  # Importar la librería especializada en cálculo numérico
+
+datos = np.array([10, 15, 20, 25, 30])  # Convertir la lista en un array de NumPy
+media = np.mean(datos)  # Usar la función optimizada de NumPy para calcular la media
+print(f"Media: {media}")  # Imprimir la media calculada con NumPy
+
+# Método 3: Usando pandas (para DataFrames)
+import pandas as pd  # Importar la librería para manipulación de tablas
+
+df = pd.DataFrame({'valores': [10, 15, 20, 25, 30]})  # Crear un DataFrame con una columna
+media = df['valores'].mean()  # Calcular la media de la columna 'valores'
+print(f"Media: {media}")  # Imprimir la media obtenida mediante pandas`}
+          />
         </div>
       </Card>
 

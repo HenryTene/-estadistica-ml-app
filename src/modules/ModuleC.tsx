@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Card from '../components/Card';
 import ConceptBox from '../components/ConceptBox';
 import Challenge from '../components/Challenge';
+import PythonCodeBlock from '../components/PythonCodeBlock';
 import { UserProgress, updateModuleProgress, addPoints, unlockBadge } from '../utils/gamification';
 import { mean, variance, standardDeviation } from '../utils/statistics';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, ReferenceArea } from 'recharts';
@@ -128,6 +129,32 @@ export default function ModuleC({ progress, onProgressChange }: ModuleCProps) {
               </li>
             </ul>
           </ConceptBox>
+
+          <PythonCodeBlock
+            title="Cálculo de Varianza en Python"
+            description="Implementación manual y usando NumPy"
+            code={`# Método 1: Cálculo manual de varianza
+datos = [10, 12, 14, 16, 18]  # Definir lista de datos
+media = sum(datos) / len(datos)  # Calcular la media aritmética
+varianza = sum((x - media) ** 2 for x in datos) / len(datos)  # Promedio de desviaciones al cuadrado
+print(f"Varianza: {varianza}")  # Imprimir resultado manual
+
+# Método 2: Usando NumPy (recomendado)
+import numpy as np  # Librería para cálculo numérico
+
+datos = np.array([10, 12, 14, 16, 18])  # Crear array de NumPy
+varianza = np.var(datos)  # Calcular varianza poblacional (N)
+varianza_muestral = np.var(datos, ddof=1)  # Calcular varianza muestral (N-1)
+print(f"Varianza poblacional: {varianza}")  # Mostrar varianza poblacional
+print(f"Varianza muestral: {varianza_muestral}")  # Mostrar varianza muestral
+
+# Método 3: Usando pandas
+import pandas as pd  # Librería para análisis de datos
+
+df = pd.DataFrame({'valores': [10, 12, 14, 16, 18]})  # Crear DataFrame
+varianza = df['valores'].var()  # Calcular varianza muestral por defecto
+print(f"Varianza: {varianza}")  # Mostrar resultado de pandas`}
+          />
         </div>
       </Card>
 
@@ -167,6 +194,40 @@ export default function ModuleC({ progress, onProgressChange }: ModuleCProps) {
               </li>
             </ul>
           </ConceptBox>
+
+          <PythonCodeBlock
+            title="Cálculo de Desviación Estándar en Python"
+            description="La desviación estándar es la raíz cuadrada de la varianza"
+            code={`# Método 1: Cálculo manual
+import math  # Importar librería para funciones matemáticas como raíz cuadrada
+
+datos = [10, 12, 14, 16, 18]  # Lista de valores
+media = sum(datos) / len(datos)  # Calcular promedio central
+varianza = sum((x - media) ** 2 for x in datos) / len(datos)  # Calcular dispersión al cuadrado
+desviacion_estandar = math.sqrt(varianza)  # Obtener la raíz para volver a unidades originales
+print(f"Desviación estándar: {desviacion_estandar:.2f}")  # Imprimir con 2 decimales
+
+# Método 2: Usando NumPy (recomendado)
+import numpy as np  # Librería estándar para ciencia de datos
+
+datos = np.array([10, 12, 14, 16, 18])  # Crear estructura de datos eficiente
+desviacion_estandar = np.std(datos)  # Calcular desviación estándar poblacional
+desv_muestral = np.std(datos, ddof=1)  # Calcular desviación estándar muestral
+print(f"SD poblacional: {desviacion_estandar:.2f}")  # Mostrar SD de la población
+print(f"SD muestral: {desv_muestral:.2f}")  # Mostrar SD de la muestra
+
+# Método 3: Usando pandas
+import pandas as pd  # Librería para manejo de tablas
+
+df = pd.DataFrame({'valores': [10, 12, 14, 16, 18]})  # Crear tabla de datos
+desviacion_estandar = df['valores'].std()  # pandas calcula la muestral por defecto
+print(f"Desviación estándar: {desviacion_estandar:.2f}")  # Mostrar resultado final
+
+# Calcular ambos juntos
+print(f"Media: {np.mean(datos):.2f}")  # Mostrar media redondeada
+print(f"Varianza: {np.var(datos):.2f}")  # Mostrar varianza redondeada
+print(f"Desviación estándar: {np.std(datos):.2f}")  # Mostrar SD redondeada`}
+          />
         </div>
       </Card>
 
